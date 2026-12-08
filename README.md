@@ -10,6 +10,10 @@
 [![Protocol: BLE 5.0](https://img.shields.io/badge/BLE%205.0-GATT-0082FC?style=for-the-badge&logo=bluetooth)](firmware/esp32c3_controller/BLE_PLAN.md)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](windows_companion/controller.py)
 
+<br/>
+
+<img src="assets/pc-macro-controller-hero-4k.png" alt="PC Macro Controller Hardware Hero" width="100%" />
+
 </div>
 
 ---
@@ -71,7 +75,11 @@
 
 ---
 
-## Hardware Pinout (ESP32-C3 Super Mini)
+## Hardware Architecture & Pinout (ESP32-C3 Super Mini)
+
+<p align="center">
+  <img src="assets/pc-macro-controller-exploded-4k.png" alt="PC Macro Controller Exploded Hardware View" width="100%" />
+</p>
 
 | Component | Signal | ESP32-C3 GPIO | Mode | Notes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -128,6 +136,8 @@ cd pc-macro-controller
 
 ```text
 ├── assets/
+│   ├── pc-macro-controller-hero-4k.png            # 4K hardware hero render
+│   ├── pc-macro-controller-exploded-4k.png        # 4K exploded hardware view
 │   ├── dashboard.png                              # Web Control Center screenshot
 │   └── dial.png                                   # Radial Dial HUD screenshot
 ├── firmware/
