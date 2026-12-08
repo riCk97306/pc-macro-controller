@@ -1,0 +1,2102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tok" content="__TOKEN__">
+<title>PC Controller • Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --apple-blue: #007aff;
+  --apple-blue-hover: #0066d6;
+  --apple-cyan: #32ade6;
+  --apple-indigo: #5856d6;
+  --apple-purple: #af52de;
+  --apple-pink: #ff2d55;
+  --apple-orange: #ff9500;
+  --apple-green: #34c759;
+  --apple-red: #ff3b30;
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-bg-hover: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 16px 40px -10px rgba(14, 55, 114, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  /* Pristine Apple Light Theme - Airy White with Soft Luminous Sky Glow */
+  background: 
+    radial-gradient(circle at 10% 12%, rgba(224, 242, 254, 0.7) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(219, 234, 254, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 35% 85%, rgba(241, 245, 249, 0.9) 0%, transparent 50%),
+    linear-gradient(135deg, #ffffff 0%, #f8fafc 45%, #f1f5f9 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 90px;
+}
+
+/* User's Exact Glassmorphism Card System with Specular Shines */
+.glass-card, .card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 
+    0 16px 36px -8px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 16px 2px rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.glass-card::before, .card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 255, 255, 0.95) 50%, transparent 95%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-card::after, .card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 1.5px; height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), transparent 70%, rgba(255, 255, 255, 0.3));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Header: Floating Apple Glass Capsule */
+header {
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+  max-width: 1100px;
+  margin: 14px auto 24px;
+  padding: 8px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #007aff, #5856d6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0, 122, 255, 0.35);
+}
+h1 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.2px;
+  color: #0f172a;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  letter-spacing: -0.3px;
+  color: #0f172a;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+.on .dot { background: var(--apple-green); box-shadow: 0 0 8px rgba(52, 199, 89, 0.7); }
+.bad .dot { background: var(--apple-red); box-shadow: 0 0 8px rgba(255, 59, 48, 0.7); }
+.warn .dot { background: var(--apple-orange); box-shadow: 0 0 8px rgba(255, 149, 0, 0.7); }
+
+/* Navigation: Apple Segmented Glass Control */
+nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+nav button {
+  background: transparent;
+  border: 0;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+nav button:hover {
+  color: var(--ink);
+}
+nav button[aria-selected=true] {
+  background: #ffffff;
+  color: var(--apple-blue);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+section[hidden] { display: none; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 20px;
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  header { border-radius: 20px; }
+}
+
+/* Control Center Layout Components (Matching Screenshot) */
+.cc-top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 520px) {
+  .cc-top-row { grid-template-columns: 1fr; }
+}
+
+/* 2x2 Network/Bluetooth Matrix */
+.cc-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cc-quad-pill {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.cc-circle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--apple-blue);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.cc-circle-btn:active { transform: scale(0.92); }
+.cc-circle-btn.active {
+  background: var(--apple-blue);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.4);
+}
+
+/* Media / Reels Card (Like Besties Player in Screenshot) */
+.cc-media-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  padding: 14px;
+}
+.cc-media-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cc-media-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(255, 75, 43, 0.35);
+  flex-shrink: 0;
+}
+.cc-media-info {
+  flex: 1;
+  min-width: 0;
+}
+.cc-media-title {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #0f172a;
+}
+.cc-media-artist {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cc-media-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 10px;
+}
+.cc-media-btn {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  color: #0f172a;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+.cc-media-btn:hover { transform: scale(1.15); }
+.cc-media-btn:active { transform: scale(0.9); }
+
+/* Control Center Capsule Sliders (Sound & Display in Screenshot) */
+.cc-slider-card {
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  padding: 12px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.cc-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.cc-slider-capsule {
+  position: relative;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.cc-slider-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: width 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.cc-slider-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 16px;
+  color: var(--ink-secondary);
+}
+
+/* Quick Action Circle Grid (Bottom Row of Screenshot) */
+.cc-circle-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (max-width: 520px) {
+  .cc-circle-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.cc-action-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cc-action-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cc-action-circle:hover .cc-action-icon {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+.cc-action-circle.active .cc-action-icon {
+  background: var(--apple-blue);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 122, 255, 0.45);
+}
+.cc-action-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Interactive Hardware Dial Simulator */
+.knob-simulator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 0;
+}
+.rotary-dial {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 70%, #cbd5e1 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rotary-notch {
+  position: absolute;
+  top: 10px;
+  width: 6px;
+  height: 18px;
+  background: var(--apple-blue);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(0, 122, 255, 0.6);
+}
+.rotary-core {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* Glass Buttons & Inputs */
+button.b {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+button.b:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+button.b:active { transform: translateY(0); }
+button.p {
+  background: var(--apple-blue);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
+}
+button.p:hover {
+  background: var(--apple-blue-hover);
+  box-shadow: 0 8px 20px rgba(0, 122, 255, 0.45);
+}
+button.d {
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--apple-red);
+  border-color: rgba(255, 59, 48, 0.3);
+}
+
+input[type=text], input[type=number], select {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: all 0.15s ease;
+}
+input[type=text]:focus, select:focus {
+  background: #ffffff;
+  border-color: var(--apple-blue);
+  outline: 3px solid rgba(0, 122, 255, 0.2);
+}
+input[type=text] { flex: 1 1 180px; }
+input.path { font-family: var(--font-mono); font-size: 12px; }
+
+/* Shortcuts Editor Elements */
+.card-h { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.pad { display: grid; grid-template-columns: repeat(3, 12px); grid-template-rows: repeat(3, 12px); gap: 3px; flex: none; }
+.pad i { background: rgba(0, 0, 0, 0.15); border-radius: 3px; }
+.pad i.a { background: var(--apple-blue); box-shadow: 0 0 6px rgba(0, 122, 255, 0.5); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.row > label { color: var(--ink-secondary); font-weight: 600; min-width: 90px; }
+.items { border-top: 1px solid rgba(255, 255, 255, 0.45); margin-top: 12px; padding-top: 6px; }
+.item { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+.hint { color: var(--ink-secondary); font-size: 12.5px; }
+
+/* Floating Bottom Save Bar */
+.bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 16px;
+  width: calc(100% - 40px);
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 10px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 20px 48px -8px rgba(10, 45, 95, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+table { border-collapse: separate; border-spacing: 0; width: 100%; border-radius: 14px; overflow: hidden; }
+td, th { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.4); vertical-align: top; font-size: 13px; }
+th { font-weight: 700; color: var(--ink-muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+tr:last-child td { border-bottom: 0; }
+code { font-family: var(--font-mono); font-size: 12px; background: rgba(255, 255, 255, 0.6); padding: 2px 6px; border-radius: 6px; }
+.err { color: var(--apple-red); font-weight: 600; }
+.okc { color: var(--apple-green); font-weight: 600; }
+
+/* Dial Customizer Styles */
+.dial-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  padding: 10px 14px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dial-item-card:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+.dial-item-card.active-mode {
+  background: rgba(0, 122, 255, 0.08);
+  border: 1.5px solid var(--apple-blue);
+  box-shadow: 0 4px 18px rgba(0, 122, 255, 0.18), inset 0 0 0 1px rgba(0, 122, 255, 0.15);
+}
+.dial-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.badge-tool { background: rgba(0, 122, 255, 0.12); color: #007aff; }
+.badge-app { background: rgba(139, 92, 246, 0.15); color: #7c3aed; }
+.badge-folder { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+.badge-website { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.badge-shortcut { background: rgba(59, 130, 246, 0.15); color: #2563eb; }
+.badge-windows { background: rgba(6, 182, 212, 0.15); color: #0891b2; }
+
+.btn-icon-sm {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.btn-icon-sm:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.emoji-pick {
+  padding: 4px 8px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="brand">
+      <div class="brand-icon">🎛️</div>
+      <h1>PC Controller</h1>
+    </div>
+    <div class="header-status">
+      <span class="pill" id="pDev"><span class="dot"></span><span>Device</span></span>
+      <span class="pill" id="pBat"><span class="dot"></span><span>🔋 Battery --</span></span>
+      <span class="pill" id="pCfg"><span class="dot"></span><span>Settings</span></span>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="dial" aria-selected="true">Control Center &amp; Dial</button>
+    <button role="tab" data-tab="short" aria-selected="false">Shortcuts Pad</button>
+    <button role="tab" data-tab="pair" aria-selected="false">Pairing &amp; Activity</button>
+  </nav>
+</header>
+
+<main>
+<!-- TAB 1: APPLE CONTROL CENTER & EC11 DIAL -->
+<section id="t-dial">
+  <div class="grid">
+    <!-- Main Control Center Module -->
+    <div class="glass-card">
+      <h2>Control Center &amp; Live Sliders</h2>
+      <p class="hint" style="margin-top:-6px;margin-bottom:14px">Real-time Windows mixer synchronized with your physical EC11 rotary knob.</p>
+
+      <!-- 2x2 Matrix & Media Player (Screenshot Match) -->
+      <div class="cc-top-row">
+        <!-- Connectivity Matrix -->
+        <div class="cc-matrix">
+          <div class="cc-quad-pill">
+            <div style="font-size:20px;color:var(--apple-blue)">📶</div>
+            <div>
+              <div style="font-size:12.5px;font-weight:700" id="ccWifiName">ESP32-C3 Link</div>
+              <div class="hint" style="font-size:11px" id="ccWifiStatus">BLE GATT Connected</div>
+            </div>
+          </div>
+          <button class="cc-circle-btn active" id="ccBtnBt" title="Bluetooth Link">
+            <span>ᛒ</span>
+          </button>
+          <button class="cc-circle-btn" id="ccBtnRot" title="Rotary Encoder Detent Sync">
+            <span>⚙️</span>
+          </button>
+        </div>
+
+        <!-- Media / Reels Player Card -->
+        <div class="cc-media-card">
+          <div class="cc-media-header">
+            <div class="cc-media-art" id="ccMediaArt">🎬</div>
+            <div class="cc-media-info">
+              <div class="cc-media-title" id="ccMediaTitle">Reels &amp; Shorts Jog</div>
+              <div class="cc-media-artist" id="ccMediaSub">Instagram • Shorts • TikTok</div>
+            </div>
+          </div>
+          <div class="cc-media-controls">
+            <button class="cc-media-btn" id="mPrev" title="Previous Video (CCW)">⏮️</button>
+            <button class="cc-media-btn" id="mPlay" title="Like / Play-Pause (Knob Click)">❤️</button>
+            <button class="cc-media-btn" id="mNext" title="Next Video (CW)">⏭️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Display / Brightness Pill Slider -->
+      <div class="cc-slider-card">
+        <div class="cc-slider-label">
+          <span>☀️ Display Brightness</span>
+          <span id="briValText">70%</span>
+        </div>
+        <div class="cc-slider-capsule" id="sliderBri">
+          <div class="cc-slider-fill" id="fillBri" style="width:70%"></div>
+          <span class="cc-slider-icon">🔅</span>
+          <span class="cc-slider-icon">☀️</span>
+        </div>
+      </div>
+
+      <!-- Sound / Volume Pill Slider -->
+      <div class="cc-slider-card">
+        <div class="cc-slider-label">
+          <span>🔊 Sound Master</span>
+          <span id="volValText">50%</span>
+        </div>
+        <div class="cc-slider-capsule" id="sliderVol">
+          <div class="cc-slider-fill" id="fillVol" style="width:50%"></div>
+          <span class="cc-slider-icon">🔈</span>
+          <span class="cc-slider-icon" id="volIconRight">🔊</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Circular Grid (Populated dynamically) -->
+      <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-top:16px;text-transform:uppercase;letter-spacing:0.5px">
+        Rotary Tool Modes
+      </div>
+      <div class="cc-circle-grid" id="modeGrid"></div>
+    </div>
+
+    <!-- Right Column: Interactive Hardware Dial & Smart Clipboard -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <!-- Rotary Dial 3D Tactile Simulator -->
+      <div class="glass-card">
+        <h2>EC11 Tactile Knob Simulator</h2>
+        <p class="hint">Test the tactile encoder rotation, detent clicks, and the on-screen radial HUD.</p>
+        
+        <div class="knob-simulator">
+          <button class="b" id="bSimCCW" style="border-radius:50%;width:44px;height:44px;padding:0">⟲</button>
+          <div class="rotary-dial" id="visDial">
+            <div class="rotary-notch" id="visNotch"></div>
+            <div class="rotary-core" id="visIcon">🔊</div>
+          </div>
+          <button class="b" id="bSimCW" style="border-radius:50%;width:44px;height:44px;padding:0">⟳</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:center;margin-top:6px">
+          <span class="pill" id="dialStateBadge"><span class="dot"></span><span>Normal Scroll Active</span></span>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px">
+          <label style="font-size:12px;font-weight:600;color:var(--ink-secondary)">Sensitivity:</label>
+          <select id="selEncDiv" style="padding:4px 10px;font-size:12px;border-radius:8px">
+            <option value="2">Half-Step (2 ticks/click - High Sensitivity)</option>
+            <option value="4">Full-Step (4 ticks/click - Standard)</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+          <button class="b p" id="bSimClick">🔘 Click (Open Dial / Confirm)</button>
+          <button class="b" id="bOpenHud">🪟 Open Floating Dial App</button>
+        </div>
+      </div>
+
+      <!-- Dial Screen Placement Card -->
+      <div class="glass-card">
+        <h2>Dial Screen Placement</h2>
+        <p class="hint">Choose where the on-screen dial HUD appears, or drag it anywhere on your desktop.</p>
+        
+        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-top:12px" id="posPresetGrid">
+          <button class="b pos-btn" data-pos="top_left">↖️ Top Left</button>
+          <button class="b pos-btn" data-pos="top_center">⬆️ Top Center</button>
+          <button class="b pos-btn" data-pos="top_right">↗️ Top Right</button>
+          <button class="b pos-btn" data-pos="bottom_left">↙️ Bottom Left</button>
+          <button class="b pos-btn" data-pos="center">🎯 Screen Center</button>
+          <button class="b pos-btn" data-pos="bottom_right">↘️ Bottom Right</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:8px 12px;background:rgba(255,255,255,0.6);border-radius:12px;border:1px solid rgba(0,0,0,0.06);flex-wrap:wrap">
+          <div style="font-size:12px;color:var(--ink-secondary)">
+            Current: <b id="lblCurrentPos" style="color:var(--ink-primary)">Top Center</b>
+          </div>
+          <button class="b p" id="bRepositionHud" style="font-size:12px;padding:5px 12px">
+            🖐️ Open &amp; Drag
+          </button>
+        </div>
+      </div>
+
+      <!-- Smart Clipboard Live Stack -->
+      <div class="glass-card">
+        <h2>Smart Clipboard Stack</h2>
+        <p class="hint">Items auto-captured from Windows clipboard. Turn EC11 to browse; click to paste.</p>
+        <div id="clipStack" style="display:flex;flex-direction:column;gap:8px;max-height:190px;overflow-y:auto;padding-right:4px">
+          <div class="hint">Copy any text in Windows to see it stack here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dial Options Customizer (Min 4, Max 12 Options) -->
+  <div class="glass-card" style="margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+      <div>
+        <h2 style="margin:0">Custom Rotary Dial Options</h2>
+        <p class="hint" style="margin:4px 0 0">
+          Add, remove, reorder, or customize shortcuts on your physical knob and on-screen HUD (Min 4, Max 12).
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="pill on" id="dialActivePill"><span class="dot"></span><span>Active Function: <b id="dialActiveName">Volume Mixer</b></span></span>
+        <span class="pill on" id="dialCountPill"><span class="dot"></span><span id="dialCountText">6 / 12 Options</span></span>
+        <button class="b" id="bResetDial" title="Restore standard default tools">Reset Defaults</button>
+      </div>
+    </div>
+
+    <!-- Dial List Table / Cards -->
+    <div id="dialModesList" style="display:flex;flex-direction:column;gap:10px;margin-top:16px"></div>
+
+    <!-- Dial Footer Actions -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.4)">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="b p" id="bAddDialOption">➕ Add Dial Option</button>
+        <span class="hint" id="dialLimitHint">You can configure 4 to 12 options.</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span id="dialSaveMsg" class="hint"></span>
+        <button class="b p" id="bSaveDial">Save Dial Options</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Adding / Editing Dial Option -->
+  <div id="dialModal" class="modal-backdrop" style="display:none">
+    <div class="glass-card" style="width:90%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,0.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0" id="dialModalTitle">Add Dial Option</h2>
+        <button class="b" id="bCloseDialModal" style="padding:4px 10px;border-radius:50%">✕</button>
+      </div>
+
+      <div class="row">
+        <label>Option Type</label>
+        <select id="modalDialType" style="flex:1">
+          <optgroup label="Built-in Tools">
+            <option value="tool:volume">🔊 Master Volume Mixer</option>
+            <option value="tool:brightness">☀️ Display Brightness</option>
+            <option value="tool:social">📱 Reels / Shorts Jog</option>
+            <option value="tool:media">🎵 Media Controls (Next/Prev/Play)</option>
+            <option value="tool:clipboard">📋 Smart Clipboard Paste</option>
+            <option value="tool:undo">↩️ Undo / Redo &amp; Save</option>
+            <option value="tool:zoom">🔍 Zoom &amp; Scrub (Ctrl+Wheel)</option>
+            <option value="tool:tabs">📑 Browser Tab Switcher</option>
+          </optgroup>
+          <optgroup label="PC Shortcuts &amp; Controls">
+            <option value="shortcut:0">💼 Work Mode (Shortcut 1)</option>
+            <option value="shortcut:1">🪟 Minimize All (Shortcut 2)</option>
+            <option value="shortcut:2">🧹 Close All Apps (Shortcut 3)</option>
+            <option value="shortcut:3">⚡ Shutdown PC (Shortcut 4)</option>
+            <option value="windows:minimize_all">🪟 Minimize / Restore Windows</option>
+            <option value="windows:close_all">🧹 Close All Windows</option>
+          </optgroup>
+          <optgroup label="Custom Actions">
+            <option value="app">🚀 Launch Application (.exe / .lnk)</option>
+            <option value="folder">📁 Open Folder</option>
+            <option value="website">🌐 Open Website (URL)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Title</label>
+        <input type="text" id="modalDialName" placeholder="e.g. VS Code, Spotify, Volume" maxlength="24">
+      </div>
+
+      <div class="row" style="align-items:flex-start">
+        <label style="padding-top:8px">Icon</label>
+        <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div id="modalDialIconPreview" title="Current icon preview (drag & drop image here)" style="width:44px;height:44px;border-radius:12px;background:rgba(0,122,255,0.1);border:1.5px solid rgba(0,122,255,0.3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:border-color 0.2s">
+              ⚙️
+            </div>
+            <input type="text" id="modalDialIcon" style="max-width:70px;text-align:center;font-size:18px" value="⚙️">
+            <input type="file" id="modalDialIconFile" accept="image/*,.ico" style="display:none">
+            <button type="button" class="b" id="bUploadDialIcon" style="display:inline-flex;align-items:center;gap:6px">
+              <span>🖼️</span> Upload Image…
+            </button>
+            <button type="button" class="b d" id="bClearDialIcon" style="display:none;padding:8px 12px;font-size:12px" title="Clear uploaded image and revert to emoji">
+              ✕ Remove Image
+            </button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="b emoji-pick" data-e="🔊">🔊</button>
+            <button type="button" class="b emoji-pick" data-e="☀️">☀️</button>
+            <button type="button" class="b emoji-pick" data-e="🎵">🎵</button>
+            <button type="button" class="b emoji-pick" data-e="📱">📱</button>
+            <button type="button" class="b emoji-pick" data-e="🚀">🚀</button>
+            <button type="button" class="b emoji-pick" data-e="💻">💻</button>
+            <button type="button" class="b emoji-pick" data-e="📁">📁</button>
+            <button type="button" class="b emoji-pick" data-e="🌐">🌐</button>
+            <button type="button" class="b emoji-pick" data-e="🎮">🎮</button>
+            <button type="button" class="b emoji-pick" data-e="📋">📋</button>
+            <button type="button" class="b emoji-pick" data-e="↩️">↩️</button>
+            <button type="button" class="b emoji-pick" data-e="📑">📑</button>
+          </div>
+          <div class="hint" id="iconUploadHint" style="font-size:11.5px;color:var(--ink-secondary)">
+            Upload an image (PNG, JPG, ICO, SVG, WEBP), or choose an emoji. Custom icons automatically scale for the dial.
+          </div>
+        </div>
+      </div>
+
+      <div class="row" id="rowDialPath" style="display:none">
+        <label id="lblDialPath">File / Folder</label>
+        <input type="text" class="path" id="modalDialPath" placeholder="C:\...">
+        <button type="button" class="b" id="bModalBrowse">Browse…</button>
+        <button type="button" class="b" id="bModalExtractIcon" style="display:none;padding:8px 12px;font-size:12px" title="Extract high-resolution application icon">⚡ Get Icon</button>
+      </div>
+
+      <div class="row" id="rowDialArgs" style="display:none">
+        <label>Arguments</label>
+        <input type="text" id="modalDialArgs" placeholder="optional arguments">
+      </div>
+
+      <div class="row" id="rowDialUrl" style="display:none">
+        <label>Website URL</label>
+        <input type="text" id="modalDialUrl" placeholder="https://example.com">
+      </div>
+
+      <div class="row">
+        <label>Theme Color</label>
+        <select id="modalDialColor" style="flex:1">
+          <option value="#007aff">🔵 Apple Blue</option>
+          <option value="#ff9500">🟠 Vibrant Orange</option>
+          <option value="#af52de">🟣 Deep Purple</option>
+          <option value="#ff2d55">🔴 Coral Red</option>
+          <option value="#34c759">🟢 Emerald Green</option>
+          <option value="#32ade6">🩵 Cyan Sky</option>
+          <option value="#5856d6">🫐 Royal Indigo</option>
+          <option value="#eab308">🟡 Amber Gold</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Description</label>
+        <input type="text" id="modalDialDesc" placeholder="Brief note or action description" maxlength="80">
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button class="b" id="bCancelDialModal">Cancel</button>
+        <button class="b p" id="bSaveDialModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hardware Pinout Table -->
+  <div class="glass-card" style="margin-top:20px">
+    <h2>EC11 Encoder Wiring Reference (Super Mini ESP32-C3)</h2>
+    <p class="hint">I2S mic has been removed; its 3 pins are assigned to EC11. <b>The 5 shortcut buttons and OLED display remain 100% unchanged.</b></p>
+    <table>
+      <thead><tr><th>EC11 Signal</th><th>ESP32-C3 Pin</th><th>Internal Mode</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><b>Phase A (CLK)</b></td><td><code>GPIO 4</code></td><td>INPUT_PULLUP</td><td>Quadrature encoder clock (interrupt-driven)</td></tr>
+        <tr><td><b>Phase B (DT)</b></td><td><code>GPIO 6</code></td><td>INPUT_PULLUP</td><td>Quadrature encoder direction signal</td></tr>
+        <tr><td><b>Push Switch (SW)</b></td><td><code>GPIO 7</code></td><td>INPUT_PULLUP</td><td>Integrated knob click button</td></tr>
+        <tr><td><b>Common (C) &amp; Switch GND</b></td><td><code>GND</code></td><td>-</td><td>Ground for encoder and switch</td></tr>
+        <tr><td><b>5 Macro Buttons</b></td><td><code>GPIO 3, 21, 1, 2, 10</code></td><td>INPUT_PULLUP</td><td>Centre, Top, Right, Bottom, Left (100% Untouched)</td></tr>
+        <tr><td><b>OLED SSD1306</b></td><td><code>GPIO 20 (SDA), GPIO 5 (SCL)</code></td><td>I2C</td><td>128x64 I2C Display (100% Untouched)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TAB 2: SHORTCUTS PAD (100% PRESERVED & STYLED) -->
+<section id="t-short" hidden>
+  <div class="grid" id="slots"></div>
+</section>
+
+<!-- TAB 3: PAIRING & ACTIVITY -->
+<section id="t-pair" hidden>
+  <div class="grid">
+    <div class="glass-card">
+      <h2>Pair the Device</h2>
+      <p class="hint">On the ESP32 open <b>Menu → Device Settings → Pair with PC</b>. Enter the 6-digit code shown on the OLED.</p>
+      <div class="row" style="margin-top:14px">
+        <input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="123456" style="max-width:140px;flex:none;font-size:18px;letter-spacing:3px;font-weight:700">
+        <button class="b p" id="bPair">Pair Device</button>
+        <button class="b d" id="bUnpair">Remove Pairing</button>
+      </div>
+      <p id="pairMsg" class="hint" style="margin-top:10px"></p>
+    </div>
+
+    <div class="glass-card">
+      <h2>Connection Status</h2>
+      <div id="conn" class="hint" style="line-height:1.6">Scanning...</div>
+    </div>
+  </div>
+
+  <div class="glass-card" style="margin-top:20px">
+    <h2>Recent Activity Log</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Source</th><th>Action</th><th>Result</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<div class="bar" id="bar" style="display:none">
+  <button class="b p" id="bSave">Save and apply</button>
+  <button class="b" id="bDiscard">Discard changes</button>
+  <span id="saveMsg" style="margin-left:auto"></span>
+</div>
+
+<script>
+const T = document.querySelector('meta[name=tok]').content;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(p, b) {
+  const r = await fetch('/api/' + p, {
+    method: b ? 'POST' : 'GET',
+    headers: { 'X-Token': T, 'Content-Type': 'application/json' },
+    body: b ? JSON.stringify(b) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw j;
+  return j;
+}
+
+const POS = ['Top', 'Right', 'Bottom', 'Left'];
+const PADC = [1, 5, 7, 3];
+const ACT = {
+  minimize_all: 'Minimize all windows',
+  restore_all: 'Restore minimized windows',
+  close_all: 'Close all applications',
+  shutdown: 'Shut down PC',
+  restart: 'Restart PC'
+};
+
+let S = null, draft = null, dirty = false, saving = false;
+let knobAngle = 0;
+
+function setPath(o, p, v) {
+  const k = p.split('.');
+  const last = k.pop();
+  k.forEach(x => o = o[x]);
+  o[last] = v;
+}
+
+function slotHTML(s, i) {
+  const pad = [...Array(9)].map((_, j) => `<i class="${j === PADC[i] || j === 4 ? (j === 4 ? '' : 'a') : ''}"></i>`).join('');
+  const P = `slots.${i}`;
+  let body = '';
+  if (s.type === 'website') {
+    body = `<div class="row"><label>Website</label><input type="text" data-p="${P}.url" value="${esc(s.url)}" placeholder="https://chatgpt.com/"></div><div class="hint">Opens in your default browser.</div>`;
+  } else if (s.type === 'app') {
+    body = `<div class="row"><label>Program / File</label><input type="text" class="path" data-p="${P}.path" value="${esc(s.path)}" placeholder="C:\\Windows\\notepad.exe"><button class="b" data-a="browse:${i}:file">Browse…</button></div><div class="row"><label>Arguments</label><input type="text" data-p="${P}.args" value="${esc(s.args)}" placeholder="optional"></div>`;
+  } else if (s.type === 'folder') {
+    body = `<div class="row"><label>Folder</label><input type="text" class="path" data-p="${P}.path" value="${esc(s.path)}" placeholder="D:\\project"><button class="b" data-a="browse:${i}:folder">Browse Folder…</button></div><div class="hint">Opens directory directly in Windows File Explorer.</div>`;
+  } else if (s.type === 'group') {
+    const items = (s.items || []).map((it, n) => {
+      const isFolder = it.kind === 'folder';
+      const isUrl = it.kind === 'url';
+      const isApp = !isFolder && !isUrl;
+      const ph = isUrl ? 'https://...' : (isFolder ? 'D:\\project' : 'C:\\...\\app.exe');
+      return `
+      <div class="item">
+        <input type="checkbox" data-p="${P}.items.${n}.enabled"${it.enabled !== false ? ' checked' : ''} title="Enable/Disable this item" style="width:16px;height:16px;cursor:pointer">
+        <span style="font-weight:700;color:var(--apple-blue);min-width:18px">${n + 1}</span>
+        <input type="text" style="max-width:140px" data-p="${P}.items.${n}.title" value="${esc(it.title)}" placeholder="Title">
+        <select data-p="${P}.items.${n}.kind" style="width:105px">
+          <option value="url"${isUrl ? ' selected' : ''}>Website</option>
+          <option value="app"${isApp ? ' selected' : ''}>App</option>
+          <option value="folder"${isFolder ? ' selected' : ''}>Folder</option>
+        </select>
+        <input type="text" class="${!isUrl ? 'path' : ''}" data-p="${P}.items.${n}.value" value="${esc(it.value)}" placeholder="${ph}">
+        ${isApp ? `<button class="b" data-a="browse:${i}:${n}:file" title="Browse for file">Browse…</button>` : ''}
+        ${isFolder ? `<button class="b" data-a="browse:${i}:${n}:folder" title="Browse for folder">Browse Folder…</button>` : ''}
+        <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink-secondary)">Delay<input type="number" data-p="${P}.items.${n}.delay" value="${it.delay ?? 1}" min="0" max="60" style="width:50px">s</label>
+        <button class="b" data-a="del:${i}:${n}" title="Remove">✕</button>
+      </div>`;
+    }).join('');
+    body = `<div class="items">${items}</div><div class="row" style="margin-top:12px"><button class="b" data-a="add:${i}:url">+ Website</button><button class="b" data-a="add:${i}:app">+ App</button><button class="b" data-a="add:${i}:folder">+ Folder</button></div>`;
+  } else if (s.type === 'windows') {
+    body = `<div class="row"><label>Action</label><select data-p="${P}.action">${Object.entries(ACT).map(([k, v]) => `<option value="${k}"${s.action === k ? ' selected' : ''}>${v}</option>`).join('')}</select></div>`;
+  }
+
+  return `
+  <div class="glass-card">
+    <div class="card-h">
+      <div class="pad">${pad}</div>
+      <div>
+        <div style="font-weight:700;font-size:15px">${POS[i]} Button</div>
+        <div class="hint">${esc(s.name)}</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:6px">
+        <button class="b" data-a="test:${i}">Test</button>
+      </div>
+    </div>
+    <div class="row"><label>Name</label><input type="text" data-p="${P}.name" value="${esc(s.name)}" maxlength="16"></div>
+    <div class="row"><label>OLED Label</label><input type="text" data-p="${P}.label" value="${esc(s.label)}" maxlength="8" style="max-width:120px"><span class="hint">Max 8 chars</span></div>
+    <div class="row"><label>Type</label><select data-p="${P}.type"><option value="website"${s.type === 'website' ? ' selected' : ''}>Website</option><option value="app"${s.type === 'app' ? ' selected' : ''}>Application</option><option value="folder"${s.type === 'folder' ? ' selected' : ''}>Folder</option><option value="group"${s.type === 'group' ? ' selected' : ''}>Launch Group</option><option value="windows"${s.type === 'windows' ? ' selected' : ''}>Windows Control</option></select></div>
+    ${body}
+  </div>`;
+}
+
+function renderSlots() {
+  if (!draft) return;
+  $('#slots').innerHTML = draft.slots.map((s, i) => slotHTML(s, i)).join('');
+  $('#slots').querySelectorAll('input, select').forEach(el => {
+    const update = () => {
+      const val = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? +el.value : el.value);
+      setPath(draft, el.dataset.p, val);
+      dirty = true;
+      flash('Unsaved changes', false);
+    };
+    el.oninput = update;
+    el.onchange = () => {
+      update();
+      if (el.dataset.p.endsWith('.type') || el.dataset.p.endsWith('.kind')) {
+        renderSlots();
+      }
+    };
+  });
+}
+
+// Delegate actions inside #slots (Test, Browse, Add Website/App/Folder, Remove Item)
+$('#slots').onclick = async e => {
+  const btn = e.target.closest('button[data-a]');
+  if (!btn || !draft) return;
+  const parts = btn.dataset.a.split(':');
+  const act = parts[0];
+  const i = +parts[1];
+  const n = parts[2] !== undefined ? (isNaN(+parts[2]) ? parts[2] : +parts[2]) : null;
+
+  if (act === 'test') {
+    const slot = draft.slots[i];
+    if (slot.type === 'windows' && ['shutdown', 'restart', 'close_all'].includes(slot.action)) {
+      if (!confirm(`Are you sure you want to test "${slot.name}"? This will trigger ${slot.action} on your PC.`)) {
+        return;
+      }
+    }
+    btn.disabled = true;
+    try {
+      await api('test', { slot: slot, confirm: true });
+      flash('Test executed for ' + (slot.name || 'slot'), false);
+    } catch (err) {
+      flash((err.errors || ['Test failed']).join(' • '), true);
+    }
+    btn.disabled = false;
+  } else if (act === 'browse') {
+    const isFolder = parts.includes('folder') || (typeof n === 'number' && draft.slots[i].items[n] && draft.slots[i].items[n].kind === 'folder') || draft.slots[i].type === 'folder';
+    try {
+      const res = await api('browse', { mode: isFolder ? 'folder' : 'file' });
+      if (res.path) {
+        if (typeof n === 'number') {
+          draft.slots[i].items[n].value = res.path;
+          draft.slots[i].items[n].enabled = true;
+          const curTitle = draft.slots[i].items[n].title || '';
+          if (!curTitle || curTitle.startsWith('New App') || curTitle.startsWith('New Folder') || curTitle.includes('(')) {
+            const base = res.path.split(/[\\/]/).filter(Boolean).pop().replace(/\.[^/.]+$/, "");
+            draft.slots[i].items[n].title = base.substring(0, 20);
+          }
+        } else {
+          draft.slots[i].path = res.path;
+          if (!draft.slots[i].name || draft.slots[i].name === 'Shortcut' || draft.slots[i].name.startsWith('New')) {
+            const base = res.path.split(/[\\/]/).filter(Boolean).pop().replace(/\.[^/.]+$/, "");
+            draft.slots[i].name = base.substring(0, 16);
+          }
+        }
+        dirty = true;
+        flash('Unsaved changes', false);
+        renderSlots();
+      }
+    } catch (err) {
+      flash((err.errors || ['Browse failed']).join(' • '), true);
+    }
+  } else if (act === 'add') {
+    const kind = n === 'folder' ? 'folder' : (n === 'app' ? 'app' : 'url');
+    let title = 'New Website';
+    if (kind === 'app') title = 'New App';
+    if (kind === 'folder') title = 'New Folder';
+    if (!draft.slots[i].items) draft.slots[i].items = [];
+    draft.slots[i].items.push({
+      kind: kind,
+      value: '',
+      title: title,
+      enabled: true,
+      delay: 1,
+      args: ''
+    });
+    dirty = true;
+    flash('Unsaved changes', false);
+    renderSlots();
+  } else if (act === 'del') {
+    if (typeof n === 'number' && draft.slots[i].items) {
+      draft.slots[i].items.splice(n, 1);
+      dirty = true;
+      flash('Unsaved changes', false);
+      renderSlots();
+    }
+  }
+};
+
+function flash(m, bad) {
+  const s = $('#saveMsg');
+  s.textContent = m;
+  s.className = bad ? 'err' : 'okc';
+}
+
+// Navigation Tab Switching
+document.querySelectorAll('nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+    ['dial', 'short', 'pair'].forEach(t => $('#t-' + t).hidden = (t !== b.dataset.tab));
+    $('#bar').style.display = (b.dataset.tab === 'short' ? 'flex' : 'none');
+  };
+});
+
+// Media / Transport Controls
+$('#mPrev').onclick = () => spinDial(-1);
+$('#mNext').onclick = () => spinDial(1);
+$('#mPlay').onclick = () => api('dial', { act: 'knob', ev: 'click' });
+
+// Rotary Simulator Controls
+$('#bSimCW').onclick = () => spinDial(1);
+$('#bSimCCW').onclick = () => spinDial(-1);
+$('#bSimClick').onclick = () => api('dial', { act: 'knob', ev: 'click' });
+const visDialEl = $('#visDial');
+if (visDialEl) {
+  visDialEl.style.cursor = 'pointer';
+  visDialEl.onclick = () => api('dial', { act: 'knob', ev: 'click' });
+}
+$('#bOpenHud').onclick = () => api('open_hud', {});
+$('#selEncDiv').onchange = function() {
+  api('dial', { act: 'enc_div', div: parseInt(this.value) });
+};
+
+// Dial Screen Placement Handlers
+function updatePositionUI(pos) {
+  if (!pos) return;
+  const preset = pos.preset || 'top_center';
+  document.querySelectorAll('.pos-btn').forEach(b => {
+    b.classList.toggle('p', b.dataset.pos === preset);
+  });
+  const labelMap = {
+    top_left: '↖️ Top Left',
+    top_center: '⬆️ Top Center',
+    top_right: '↗️ Top Right',
+    bottom_left: '↙️ Bottom Left',
+    center: '🎯 Screen Center',
+    bottom_right: '↘️ Bottom Right',
+    custom: `🛠️ Custom (${pos.x ?? 0}px, ${pos.y ?? 0}px)`
+  };
+  const lbl = $('#lblCurrentPos');
+  if (lbl) lbl.textContent = labelMap[preset] || (preset === 'custom' ? `🛠️ Custom (${pos.x}px, ${pos.y}px)` : preset);
+}
+
+document.querySelectorAll('.pos-btn').forEach(b => {
+  b.onclick = async () => {
+    const preset = b.dataset.pos;
+    try {
+      await api('dial_position', { preset: preset });
+      flash('Dial placement set to ' + preset.replace('_', ' '));
+      updatePositionUI({ preset: preset });
+    } catch(e) {
+      flash('Failed to update position', true);
+    }
+  };
+});
+
+const bRepo = $('#bRepositionHud');
+if (bRepo) {
+  bRepo.onclick = () => api('open_hud', {});
+}
+
+// Built-in Tool Presets Library
+const BUILTIN_PRESETS = {
+  volume: { type: 'tool', title: 'Volume Mixer', icon: '🔊', color: '#007aff', desc: 'Master volume up / down, click to mute' },
+  brightness: { type: 'tool', title: 'Brightness', icon: '☀️', color: '#ff9500', desc: 'Monitor brightness adjustment' },
+  social: { type: 'tool', title: 'Reels / Shorts', icon: '📱', color: '#af52de', desc: 'Jump next / previous video on Insta/YT/TikTok' },
+  media: { type: 'tool', title: 'Media Controls', icon: '🎵', color: '#ff2d55', desc: 'Next / Prev track, click to Play/Pause' },
+  clipboard: { type: 'tool', title: 'Clipboard Paste', icon: '📋', color: '#34c759', desc: 'Cycle recent copied snippets, click to paste' },
+  undo: { type: 'tool', title: 'Undo / Redo', icon: '↩️', color: '#32ade6', desc: 'Turn CCW for Undo, CW for Redo, click to save' },
+  zoom: { type: 'tool', title: 'Zoom & Scrub', icon: '🔍', color: '#5856d6', desc: 'Precision zoom in / out with Ctrl+Wheel' },
+  tabs: { type: 'tool', title: 'Browser Tabs', icon: '📑', color: '#e056fd', desc: 'Turn to switch tabs (Ctrl+Tab), click to close tab' }
+};
+
+let dialDraft = null;
+let dialEditingIdx = null;
+let curDialActiveIdx = 0;
+let currentModalIcon = '⚙️';
+
+function isImageIcon(icon) {
+  if (!icon || typeof icon !== 'string') return false;
+  const s = icon.trim();
+  if (s === 'data' || s === 'data:' || s === 'data;' || s === 'data,') return false;
+  return s.startsWith('data:') || s.startsWith('http://') || s.startsWith('https://') || s.startsWith('/') || /^[a-zA-Z]:[\\/]/.test(s) || /\.(png|jpe?g|svg|ico|webp|gif|bmp)(\?.*)?$/i.test(s);
+}
+
+function normalizeIconUrl(icon) {
+  if (!icon || typeof icon !== 'string') return '';
+  const s = icon.trim();
+  if (/^[a-zA-Z]:[\\/]/.test(s)) {
+    return `/api/icon?path=${encodeURIComponent(s)}`;
+  }
+  return s;
+}
+
+function renderIconHtml(icon, fallback = '⚙️', customStyle = '') {
+  let val = icon || fallback;
+  if (val === 'data' || val === 'data:' || val === 'data;' || val === 'data,') {
+    val = fallback;
+  }
+  if (isImageIcon(val)) {
+    const src = normalizeIconUrl(val);
+    return `<img src="${src.replace(/"/g, '&quot;')}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block;pointer-events:none;${customStyle}" />`;
+  }
+  return `<span style="${customStyle}">${esc(val)}</span>`;
+}
+
+function setIconToElement(el, icon, fallback = '⚙️', imgStyle = '') {
+  if (!el) return;
+  let val = icon || fallback;
+  if (val === 'data' || val === 'data:' || val === 'data;' || val === 'data,') {
+    val = fallback;
+  }
+  if (isImageIcon(val)) {
+    const src = normalizeIconUrl(val);
+    el.innerHTML = `<img src="${src.replace(/"/g, '&quot;')}" alt="" style="width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:inherit;display:block;pointer-events:none;${imgStyle}" />`;
+  } else {
+    el.textContent = val;
+  }
+}
+
+function processImageFile(file, callback) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const rawDataUrl = e.target.result;
+    if (file.type === 'image/svg+xml') {
+      callback(rawDataUrl);
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 128;
+      let w = img.width;
+      let h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) {
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        } else {
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, w);
+      canvas.height = Math.max(1, h);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, w, h);
+      try {
+        const optimizedUrl = canvas.toDataURL('image/png');
+        callback(optimizedUrl);
+      } catch (err) {
+        callback(rawDataUrl);
+      }
+    };
+    img.onerror = () => {
+      callback(rawDataUrl);
+    };
+    img.src = rawDataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+function setModalIcon(val) {
+  let cleanVal = val || '⚙️';
+  if (cleanVal === 'data' || cleanVal === 'data:' || cleanVal === 'data;' || cleanVal === 'data,') {
+    cleanVal = '⚙️';
+  }
+  currentModalIcon = cleanVal;
+  const preview = $('#modalDialIconPreview');
+  const input = $('#modalDialIcon');
+  const clearBtn = $('#bClearDialIcon');
+  const hint = $('#iconUploadHint');
+
+  if (isImageIcon(currentModalIcon)) {
+    const src = normalizeIconUrl(currentModalIcon);
+    if (preview) {
+      preview.innerHTML = `<img src="${src.replace(/"/g, '&quot;')}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;pointer-events:none;" />`;
+    }
+    if (input) {
+      input.value = '[Custom Image]';
+      input.readOnly = true;
+      input.title = 'Custom uploaded image icon active';
+      input.style.maxWidth = '130px';
+    }
+    if (clearBtn) clearBtn.style.display = 'inline-flex';
+    if (hint) hint.textContent = 'Custom image active. Click "✕ Remove Image" or select an emoji below to switch back.';
+  } else {
+    if (preview) {
+      preview.textContent = currentModalIcon;
+    }
+    if (input) {
+      input.value = currentModalIcon;
+      input.readOnly = false;
+      input.title = 'Type an emoji or pick one below';
+      input.style.maxWidth = '70px';
+    }
+    if (clearBtn) clearBtn.style.display = 'none';
+    if (hint) hint.textContent = 'Upload an image (PNG, JPG, ICO, SVG, WEBP), or choose an emoji. Custom icons automatically scale for the dial.';
+  }
+}
+
+function renderModeGrid(modesList, activeIdx) {
+  const grid = $('#modeGrid');
+  if (!grid) return;
+  const list = modesList || dialDraft || [];
+  if (activeIdx !== undefined && activeIdx !== null) curDialActiveIdx = activeIdx;
+  grid.innerHTML = list.map((m, i) => `
+    <button class="cc-action-circle${i === curDialActiveIdx ? ' active' : ''}" data-mode="${i}" title="${esc(m.desc || m.title)}">
+      <div class="cc-action-icon">${renderIconHtml(m.icon || '⚙️', '⚙️', 'width:30px;height:30px;')}</div>
+      <span class="cc-action-name">${esc(m.title || 'Tool')}</span>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('.cc-action-circle').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.mode;
+      curDialActiveIdx = idx;
+      api('dial', { act: 'mode', idx: idx });
+      renderModeGrid(list, idx);
+      renderDialList();
+    };
+  });
+}
+
+function renderDialList() {
+  if (!dialDraft) return;
+  const listEl = $('#dialModesList');
+  if (!listEl) return;
+
+  const count = dialDraft.length;
+  $('#dialCountText').textContent = `${count} / 12 Options`;
+  const countPill = $('#dialCountPill');
+  countPill.className = 'pill ' + (count >= 12 ? 'warn' : (count <= 4 ? 'warn' : 'on'));
+  $('#bAddDialOption').disabled = (count >= 12);
+  $('#dialLimitHint').textContent = count >= 12 
+    ? 'Maximum 12 options reached.' 
+    : (count <= 4 ? 'Minimum 4 options reached.' : `Configured ${count} options (Min 4, Max 12).`);
+
+  const activeIdx = Math.min(Math.max(0, curDialActiveIdx), count - 1);
+  const activeTool = dialDraft[activeIdx];
+  const activeNameEl = $('#dialActiveName');
+  if (activeNameEl && activeTool) {
+    let actIcon = activeTool.icon || '⚙️';
+    if (actIcon === 'data' || actIcon === 'data:' || actIcon === 'data;' || actIcon === 'data,') actIcon = '⚙️';
+    if (isImageIcon(actIcon)) {
+      const src = normalizeIconUrl(actIcon);
+      activeNameEl.innerHTML = `<img src="${src.replace(/"/g, '&quot;')}" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:6px;display:inline-block;border-radius:4px" /> ${esc(activeTool.title || 'Tool')}`;
+    } else {
+      activeNameEl.textContent = `${actIcon} ${activeTool.title || 'Tool'}`.trim();
+    }
+  }
+
+  listEl.innerHTML = dialDraft.map((m, i) => {
+    const t = m.type || 'tool';
+    const badgeClass = `badge-${t}`;
+    const detail = t === 'app' ? (m.path || 'No application path') :
+                   t === 'folder' ? (m.path || 'No folder path') :
+                   t === 'website' ? (m.url || 'No URL set') :
+                   t === 'shortcut' ? (m.desc || `Controller Shortcut Slot ${(m.slot ?? 0) + 1}`) :
+                   t === 'windows' ? (m.desc || `Windows Action: ${m.action || 'minimize'}`) :
+                   (m.desc || 'Built-in Tool');
+    const isActive = (i === activeIdx);
+
+    return `
+      <div class="dial-item-card${isActive ? ' active-mode' : ''}">
+        <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <button class="b btn-icon-sm" data-dial-act="up:${i}" ${i === 0 ? 'disabled' : ''} title="Move up">▲</button>
+            <button class="b btn-icon-sm" data-dial-act="down:${i}" ${i === count - 1 ? 'disabled' : ''} title="Move down">▼</button>
+          </div>
+          <div style="width:42px;height:42px;border-radius:12px;background:${esc(m.color || '#007aff')};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.1);overflow:hidden">
+            ${renderIconHtml(m.icon || '⚙️', '⚙️', 'width:26px;height:26px;')}
+          </div>
+          <div style="display:flex;flex-direction:column;min-width:0;flex:1">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-weight:700;font-size:14px;color:var(--ink)">${esc(m.title)}</span>
+              <span class="dial-badge ${badgeClass}">${esc(t.toUpperCase())}</span>
+              ${isActive ? '<span class="pill on" style="font-size:10px;padding:2px 8px;font-weight:700"><span class="dot"></span>ACTIVE FUNCTION</span>' : ''}
+            </div>
+            <div class="hint" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+              ${esc(detail)}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="b" data-dial-act="test:${i}" style="padding:6px 10px;font-size:12px" title="Test launch / open this dial item directly">🚀 Test</button>
+          ${isActive 
+            ? '<span style="font-size:12px;font-weight:700;color:var(--apple-blue);padding:6px 10px;border-radius:8px;background:rgba(0,122,255,0.1)">✓ Active</span>' 
+            : `<button class="b" data-dial-act="activate:${i}" style="padding:6px 10px;font-size:12px" title="Set this as current active tool on the knob">Activate</button>`
+          }
+          <button class="b" data-dial-act="edit:${i}" style="padding:6px 12px;font-size:12px">✏️ Edit</button>
+          <button class="b d" data-dial-act="del:${i}" ${count <= 4 ? 'disabled title="Minimum 4 options required"' : ''} style="padding:6px 10px;font-size:12px">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Delegate clicks in #dialModesList (Reorder, Edit, Delete, Activate)
+$('#dialModesList').onclick = e => {
+  const btn = e.target.closest('button[data-dial-act]');
+  if (!btn || !dialDraft) return;
+  const [act, idxStr] = btn.dataset.dialAct.split(':');
+  const idx = parseInt(idxStr);
+
+  if (act === 'test') {
+    api('dial', { act: 'test', idx: idx });
+  } else if (act === 'activate') {
+    curDialActiveIdx = idx;
+    api('dial', { act: 'mode', idx: idx });
+    renderDialList();
+    renderModeGrid(dialDraft, curDialActiveIdx);
+  } else if (act === 'up' && idx > 0) {
+    const tmp = dialDraft[idx];
+    dialDraft[idx] = dialDraft[idx - 1];
+    dialDraft[idx - 1] = tmp;
+    if (curDialActiveIdx === idx) curDialActiveIdx = idx - 1;
+    else if (curDialActiveIdx === idx - 1) curDialActiveIdx = idx;
+    renderDialList();
+    renderModeGrid(dialDraft, curDialActiveIdx);
+  } else if (act === 'down' && idx < dialDraft.length - 1) {
+    const tmp = dialDraft[idx];
+    dialDraft[idx] = dialDraft[idx + 1];
+    dialDraft[idx + 1] = tmp;
+    if (curDialActiveIdx === idx) curDialActiveIdx = idx + 1;
+    else if (curDialActiveIdx === idx + 1) curDialActiveIdx = idx;
+    renderDialList();
+    renderModeGrid(dialDraft, curDialActiveIdx);
+  } else if (act === 'del') {
+    if (dialDraft.length <= 4) {
+      alert('Minimum 4 dial options are required.');
+      return;
+    }
+    dialDraft.splice(idx, 1);
+    if (curDialActiveIdx >= dialDraft.length) curDialActiveIdx = dialDraft.length - 1;
+    renderDialList();
+    renderModeGrid(dialDraft, curDialActiveIdx);
+  } else if (act === 'edit') {
+    openDialModal(idx);
+  }
+};
+
+// Modal Open / Close
+function openDialModal(editIdx = null) {
+  dialEditingIdx = editIdx;
+  const isEdit = (editIdx !== null && dialDraft && dialDraft[editIdx]);
+  const item = isEdit ? dialDraft[editIdx] : null;
+
+  $('#dialModalTitle').textContent = isEdit ? `Edit Option: ${item.title}` : 'Add New Dial Option';
+  $('#dialModal').style.display = 'flex';
+
+  if (isEdit) {
+    let t = item.type === 'tool' ? `tool:${item.id}` : item.type;
+    if (item.type === 'shortcut') {
+      let s = item.slot;
+      if (s === undefined || s === null) {
+        if (item.id && item.id.startsWith('shortcut_')) {
+          try { s = parseInt(item.id.split('_')[1]); } catch(e) { s = 0; }
+        } else {
+          s = 0;
+        }
+      }
+      t = `shortcut:${s}`;
+    } else if (item.type === 'windows') {
+      let a = item.action;
+      if (!a && item.id && item.id.startsWith('win_')) {
+        try { a = item.id.split('_')[1]; } catch(e) { a = 'minimize_all'; }
+      }
+      t = `windows:${a || 'minimize_all'}`;
+    }
+    $('#modalDialType').value = t;
+    $('#modalDialName').value = item.title || '';
+    setModalIcon(item.icon || '⚙️');
+    $('#modalDialColor').value = item.color || '#007aff';
+    $('#modalDialDesc').value = item.desc || '';
+    $('#modalDialPath').value = item.path || '';
+    $('#modalDialArgs').value = item.args || '';
+    $('#modalDialUrl').value = item.url || '';
+  } else {
+    $('#modalDialType').value = 'tool:volume';
+    syncModalTypeFields('tool:volume');
+  }
+  syncModalFieldsVisibility();
+}
+
+function closeDialModal() {
+  $('#dialModal').style.display = 'none';
+  dialEditingIdx = null;
+}
+
+$('#bCloseDialModal').onclick = closeDialModal;
+$('#bCancelDialModal').onclick = closeDialModal;
+$('#bAddDialOption').onclick = () => {
+  if (dialDraft && dialDraft.length >= 12) {
+    alert('Maximum 12 options allowed.');
+    return;
+  }
+  openDialModal(null);
+};
+
+function syncModalTypeFields(val) {
+  if (val.startsWith('tool:')) {
+    const tid = val.split(':')[1];
+    const p = BUILTIN_PRESETS[tid];
+    if (p) {
+      $('#modalDialName').value = p.title;
+      setModalIcon(p.icon);
+      $('#modalDialColor').value = p.color;
+      $('#modalDialDesc').value = p.desc;
+    }
+  } else if (val.startsWith('shortcut:')) {
+    const sIdx = parseInt(val.split(':')[1]);
+    const slot = (S.config && S.config.slots && S.config.slots[sIdx]) ? S.config.slots[sIdx] : null;
+    const sName = slot ? slot.name : (sIdx === 0 ? 'Work Mode' : (sIdx === 1 ? 'Minimize All' : (sIdx === 2 ? 'Close All' : 'Shutdown')));
+    const icons = ['💼', '🪟', '🧹', '⚡'];
+    const colors = ['#3b82f6', '#06b6d4', '#ef4444', '#dc2626'];
+    $('#modalDialName').value = sName;
+    setModalIcon(icons[sIdx] || '💼');
+    $('#modalDialColor').value = colors[sIdx] || '#3b82f6';
+    $('#modalDialDesc').value = `Run controller shortcut: ${sName}`;
+  } else if (val === 'windows:minimize_all') {
+    $('#modalDialName').value = 'Minimize All';
+    setModalIcon('🪟');
+    $('#modalDialColor').value = '#06b6d4';
+    $('#modalDialDesc').value = 'Minimize or restore all desktop windows';
+  } else if (val === 'windows:close_all') {
+    $('#modalDialName').value = 'Close All';
+    setModalIcon('🧹');
+    $('#modalDialColor').value = '#ef4444';
+    $('#modalDialDesc').value = 'Close all open application windows';
+  } else if (val === 'app') {
+    $('#modalDialName').value = 'Application';
+    setModalIcon('🚀');
+    $('#modalDialColor').value = '#8b5cf6';
+    $('#modalDialDesc').value = 'Launch desktop app';
+  } else if (val === 'folder') {
+    $('#modalDialName').value = 'Folder';
+    setModalIcon('📁');
+    $('#modalDialColor').value = '#f59e0b';
+    $('#modalDialDesc').value = 'Open folder in File Explorer';
+  } else if (val === 'website') {
+    $('#modalDialName').value = 'Website';
+    setModalIcon('🌐');
+    $('#modalDialColor').value = '#10b981';
+    $('#modalDialDesc').value = 'Open website in browser';
+  }
+}
+
+function syncModalFieldsVisibility() {
+  const val = $('#modalDialType').value;
+  const isApp = (val === 'app');
+  const isFolder = (val === 'folder');
+  const isWeb = (val === 'website');
+
+  $('#rowDialPath').style.display = (isApp || isFolder) ? 'flex' : 'none';
+  $('#lblDialPath').textContent = isFolder ? 'Folder Path' : 'App Path (.exe / .lnk)';
+  $('#rowDialArgs').style.display = isApp ? 'flex' : 'none';
+  $('#rowDialUrl').style.display = isWeb ? 'flex' : 'none';
+  const extBtn = $('#bModalExtractIcon');
+  if (extBtn) extBtn.style.display = isApp ? 'inline-flex' : 'none';
+}
+
+$('#modalDialType').onchange = function() {
+  syncModalTypeFields(this.value);
+  syncModalFieldsVisibility();
+};
+
+// Emoji & Icon Management
+$('#modalDialIcon').oninput = function() {
+  if (!this.readOnly) {
+    currentModalIcon = this.value.trim() || '⚙️';
+    const preview = $('#modalDialIconPreview');
+    if (preview) preview.textContent = currentModalIcon;
+  }
+};
+
+document.querySelectorAll('.emoji-pick').forEach(btn => {
+  btn.onclick = () => {
+    setModalIcon(btn.dataset.e || btn.textContent.trim());
+  };
+});
+
+$('#bUploadDialIcon').onclick = () => {
+  $('#modalDialIconFile').value = '';
+  $('#modalDialIconFile').click();
+};
+
+$('#modalDialIconFile').onchange = function(e) {
+  const file = e.target.files && e.target.files[0];
+  if (file) {
+    processImageFile(file, dataUrl => {
+      setModalIcon(dataUrl);
+    });
+  }
+};
+
+$('#bClearDialIcon').onclick = () => {
+  setModalIcon('⚙️');
+};
+
+const iconDropTarget = $('#modalDialIconPreview');
+if (iconDropTarget) {
+  iconDropTarget.ondragover = e => {
+    e.preventDefault();
+    iconDropTarget.style.borderColor = 'var(--apple-blue)';
+    iconDropTarget.style.background = 'rgba(0,122,255,0.2)';
+  };
+  iconDropTarget.ondragleave = () => {
+    iconDropTarget.style.borderColor = 'rgba(0,122,255,0.3)';
+    iconDropTarget.style.background = 'rgba(0,122,255,0.1)';
+  };
+  iconDropTarget.ondrop = e => {
+    e.preventDefault();
+    iconDropTarget.style.borderColor = 'rgba(0,122,255,0.3)';
+    iconDropTarget.style.background = 'rgba(0,122,255,0.1)';
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file && (file.type.startsWith('image/') || file.name.endsWith('.ico'))) {
+      processImageFile(file, dataUrl => setModalIcon(dataUrl));
+    }
+  };
+}
+
+// Modal Browse
+async function tryExtractAppIcon(appPath) {
+  if (!appPath) return;
+  try {
+    const res = await api('extract_icon', { path: appPath });
+    if (res && res.icon) {
+      setModalIcon(res.icon);
+    }
+  } catch(e) {}
+}
+
+$('#bModalBrowse').onclick = async () => {
+  const val = $('#modalDialType').value;
+  const isFolder = (val === 'folder');
+  try {
+    const res = await api('browse', { mode: isFolder ? 'folder' : 'file' });
+    if (res.path) {
+      $('#modalDialPath').value = res.path;
+      const cur = $('#modalDialName').value.trim();
+      if (!cur || cur === 'Application' || cur === 'Folder') {
+        const base = res.path.split(/[\\/]/).filter(Boolean).pop().replace(/\.[^/.]+$/, "");
+        $('#modalDialName').value = base.substring(0, 24);
+      }
+      if (res.icon) {
+        setModalIcon(res.icon);
+      }
+    }
+  } catch (err) {
+    alert('File browser error: ' + (err.errors || ['Unavailable']).join(''));
+  }
+};
+
+$('#bModalExtractIcon').onclick = () => {
+  const p = $('#modalDialPath').value.trim();
+  if (p) tryExtractAppIcon(p);
+};
+
+$('#modalDialPath').onchange = () => {
+  const val = $('#modalDialType').value;
+  if (val === 'app' && !isImageIcon(currentModalIcon)) {
+    const p = $('#modalDialPath').value.trim();
+    if (p) tryExtractAppIcon(p);
+  }
+};
+
+// Modal Save
+$('#bSaveDialModal').onclick = () => {
+  const selVal = $('#modalDialType').value;
+  const isTool = selVal.startsWith('tool:');
+  const isShortcut = selVal.startsWith('shortcut:');
+  const isWindows = selVal.startsWith('windows:');
+
+  let type = selVal;
+  let id = `${selVal}_${Date.now()}`;
+  let action = '';
+  let slot = 0;
+
+  if (isTool) {
+    type = 'tool';
+    id = selVal.split(':')[1];
+  } else if (isShortcut) {
+    type = 'shortcut';
+    slot = parseInt(selVal.split(':')[1]);
+    id = `shortcut_${slot}_${Date.now()}`;
+  } else if (isWindows) {
+    type = 'windows';
+    action = selVal.split(':')[1];
+    id = `win_${action}_${Date.now()}`;
+  }
+
+  const title = $('#modalDialName').value.trim();
+  if (!title) {
+    alert('Please enter a title for this option.');
+    return;
+  }
+  const icon = currentModalIcon || $('#modalDialIcon').value.trim() || '⚙️';
+  const color = $('#modalDialColor').value;
+  const desc = $('#modalDialDesc').value.trim();
+  const path = $('#modalDialPath').value.trim();
+  const args = $('#modalDialArgs').value.trim();
+  let url = $('#modalDialUrl').value.trim();
+  if (type === 'website') {
+    if (!url) {
+      alert('Please provide a website URL (e.g. https://...).');
+      return;
+    }
+    if (!url.startsWith('http://') && !url.startsWith('https://') && !url.includes('://')) {
+      url = 'https://' + url;
+      $('#modalDialUrl').value = url;
+    }
+  }
+
+  const newOption = { id, type, title, icon, color, desc, path, args, url, action, slot };
+
+  if (dialEditingIdx !== null && dialDraft && dialDraft[dialEditingIdx]) {
+    dialDraft[dialEditingIdx] = newOption;
+  } else {
+    if (dialDraft.length >= 12) {
+      alert('Maximum 12 options allowed.');
+      return;
+    }
+    dialDraft.push(newOption);
+  }
+
+  closeDialModal();
+  renderDialList();
+  renderModeGrid(dialDraft, S?.dial?.active_mode);
+};
+
+// Save Dial Options to Backend
+$('#bSaveDial').onclick = async () => {
+  if (!dialDraft || dialDraft.length < 4 || dialDraft.length > 12) {
+    alert('Dial must have between 4 and 12 options.');
+    return;
+  }
+  const msg = $('#dialSaveMsg');
+  msg.textContent = 'Saving...';
+  msg.className = 'hint';
+  try {
+    const res = await api('dial_config', { modes: dialDraft });
+    msg.textContent = 'Saved & Synced to Dial!';
+    msg.className = 'hint okc';
+    setTimeout(() => { msg.textContent = ''; }, 3500);
+  } catch (err) {
+    msg.textContent = (err.errors || ['Save failed']).join(' • ');
+    msg.className = 'hint err';
+  }
+};
+
+// Reset to Defaults
+$('#bResetDial').onclick = () => {
+  if (confirm('Reset dial options to standard 6 tools?')) {
+    dialDraft = [
+      BUILTIN_PRESETS.volume,
+      BUILTIN_PRESETS.brightness,
+      BUILTIN_PRESETS.social,
+      BUILTIN_PRESETS.media,
+      BUILTIN_PRESETS.clipboard,
+      BUILTIN_PRESETS.undo
+    ].map(x => ({ ...x, id: Object.keys(BUILTIN_PRESETS).find(k => BUILTIN_PRESETS[k] === x) }));
+    renderDialList();
+    renderModeGrid(dialDraft, 0);
+  }
+};
+
+// Real-Time Server-Sent Events (SSE) Listener
+const dialSSE = new EventSource('/api/dial_events');
+dialSSE.onmessage = e => {
+  try {
+    const d = JSON.parse(e.data);
+    onDialEvent(d);
+  } catch (err) {}
+};
+
+function onDialEvent(d) {
+  const badge = $('#dialStateBadge');
+  if (d.state === 0) {
+    badge.className = 'pill';
+    badge.lastElementChild.textContent = '🖱️ Normal Scroll Active (Turn to Scroll)';
+  } else if (d.state === 1) {
+    badge.className = 'pill on';
+    badge.lastElementChild.textContent = '🎛️ Full Dial Active (Turn to Select)';
+  } else if (d.state === 2) {
+    badge.className = 'pill warn';
+    badge.lastElementChild.textContent = `⚡ Adjust Active (${d.title}: Turn to +/-)`;
+  }
+  if (d.volume !== undefined) {
+    $('#volValText').textContent = d.volume + '%';
+    $('#fillVol').style.width = d.volume + '%';
+  }
+  if (d.brightness !== undefined) {
+    $('#briValText').textContent = d.brightness + '%';
+    $('#fillBri').style.width = d.brightness + '%';
+  }
+  if (d.mode !== undefined) {
+    curDialActiveIdx = d.mode;
+  }
+  if (d.modes && Array.isArray(d.modes) && d.modes.length >= 4) {
+    dialDraft = JSON.parse(JSON.stringify(d.modes));
+    renderModeGrid(d.modes, curDialActiveIdx);
+    renderDialList();
+  } else if (d.mode !== undefined) {
+    renderModeGrid(dialDraft, curDialActiveIdx);
+    renderDialList();
+  }
+  if (d.mode !== undefined) {
+    document.querySelectorAll('.cc-action-circle').forEach((c, i) => {
+      c.classList.toggle('active', i === d.mode);
+    });
+    const curM = (d.modes && d.modes[d.mode]) || (dialDraft && dialDraft[d.mode]);
+    setIconToElement($('#visIcon'), curM ? curM.icon : '🔊', '🔊', 'width:28px;height:28px;border-radius:6px;');
+  }
+  if (d.clipboard && d.clipboard.length) {
+    $('#clipStack').innerHTML = d.clipboard.map((txt, idx) => `
+      <div style="padding:8px 12px;background:rgba(255,255,255,0.7);border-radius:12px;border:1px solid rgba(255,255,255,0.85);font-size:12px;display:flex;justify-content:space-between;align-items:center">
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px">${esc(txt)}</span>
+        <span style="font-size:10px;font-weight:700;color:var(--apple-blue)">#${idx + 1}</span>
+      </div>`).join('');
+  }
+}
+
+function spinDial(dir) {
+  knobAngle += dir * 24;
+  $('#visDial').style.transform = `rotate(${knobAngle}deg)`;
+  api('dial', { act: 'rot', d: dir });
+}
+
+// Interactive Sliders Click Handlers
+$('#sliderVol').onclick = e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+  api('dial', { act: 'set_vol', val: pct });
+};
+$('#sliderBri').onclick = e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+  const steps = Math.round((pct - (S?.dial?.brightness ?? 70)) / 5);
+  if (steps !== 0) api('dial', { act: 'rot', d: steps > 0 ? 1 : -1 });
+};
+
+// Bluetooth & Pairing
+$('#bPair').onclick = async () => {
+  try {
+    await api('pair', { code: $('#code').value });
+    $('#pairMsg').textContent = 'Waiting for the device to connect...';
+  } catch (x) {
+    $('#pairMsg').textContent = (x.errors || ['Failed']).join('');
+    $('#pairMsg').className = 'hint err';
+  }
+};
+$('#bUnpair').onclick = async () => {
+  if (confirm('Remove the pairing? The device will have to be paired again.')) await api('unpair', {});
+};
+
+// Save & Discard Shortcuts
+$('#bSave').onclick = async () => {
+  saving = true;
+  try {
+    const r = await api('config', { slots: draft.slots });
+    dirty = false;
+    draft = null;
+    flash(r.pushed ? 'Saved. Synced to device!' : 'Saved to PC.');
+  } catch (x) {
+    flash((x.errors || ['Save failed']).join(' • '), true);
+  }
+  saving = false;
+};
+$('#bDiscard').onclick = () => {
+  draft = JSON.parse(JSON.stringify(S.config));
+  dirty = false;
+  $('#saveMsg').textContent = '';
+  renderSlots();
+};
+
+function pill(id, cls, txt) {
+  const e = $(id);
+  e.className = 'pill ' + cls;
+  e.lastElementChild.textContent = txt;
+}
+
+// Render State Updates
+function render() {
+  const d = S.device;
+  pill('#pDev', d.connected ? 'on' : 'bad', d.connected ? 'Device Connected' + (d.rssi ? ` (${d.rssi} dBm)` : '') : (S.paired.length ? 'Device Offline' : 'Not Paired'));
+  if (d.connected && d.battery !== undefined && d.battery !== null) {
+    const bCls = d.battery <= 15 ? 'bad' : (d.battery <= 30 ? 'warn' : 'on');
+    const vStr = d.v_bat ? ` (${d.v_bat.toFixed(2)}V)` : '';
+    pill('#pBat', bCls, `🔋 ${d.battery}%${vStr}`);
+  } else {
+    pill('#pBat', 'off', '🔋 Battery --');
+  }
+  const applied = d.connected && d.cfg_ack === S.config.version;
+  pill('#pCfg', applied ? 'on' : 'warn', applied ? 'Settings Synced' : (d.connected ? 'Sending to device…' : 'Saved on PC'));
+
+  if (!draft && !saving) {
+    draft = JSON.parse(JSON.stringify(S.config));
+    renderSlots();
+  }
+
+  // Control Center Live Sliders & Widgets
+  if (S.dial) {
+    const vol = S.dial.volume ?? 50;
+    const bri = S.dial.brightness ?? 70;
+    $('#volValText').textContent = vol + '%';
+    $('#fillVol').style.width = vol + '%';
+    $('#briValText').textContent = bri + '%';
+    $('#fillBri').style.width = bri + '%';
+
+    const modesList = S.dial.modes || S.config.dial_modes || [];
+    if ((!dialDraft || !$('#dialModesList').children.length) && modesList.length >= 4) {
+      dialDraft = JSON.parse(JSON.stringify(modesList));
+    }
+    const actIdx = S.dial.active_mode ?? curDialActiveIdx ?? 0;
+    curDialActiveIdx = actIdx;
+    renderModeGrid(modesList.length ? modesList : dialDraft, actIdx);
+    renderDialList();
+
+    const curM = (modesList && modesList[actIdx]) || (dialDraft && dialDraft[actIdx]);
+    setIconToElement($('#visIcon'), curM ? curM.icon : '🔊', '🔊', 'width:28px;height:28px;border-radius:6px;');
+
+    // Top media widget text
+    if (curM) {
+      $('#ccMediaTitle').textContent = curM.title;
+      $('#ccMediaSub').textContent = curM.desc || (curM.type === 'tool' ? 'Rotary Tool' : curM.type.toUpperCase());
+      setIconToElement($('#ccMediaArt'), curM.icon || '🎛️', '🎛️', 'width:28px;height:28px;border-radius:6px;');
+    }
+
+    // Render Clipboard Stack
+    if (S.dial.clipboard_count !== undefined) {
+      $('#ccBtnRot').classList.toggle('active', d.connected);
+      $('#ccWifiStatus').textContent = d.connected ? ('BLE Link Active' + (d.battery !== undefined && d.battery !== null ? ` • 🔋 ${d.battery}%` : '')) : 'Disconnected';
+    }
+
+    // Update Dial Screen Placement UI
+    const curPos = S.dial.dial_position || S.config.dial_position;
+    if (curPos) updatePositionUI(curPos);
+  }
+
+  $('#conn').innerHTML = d.connected 
+    ? `Connected to device ID <code>${esc(d.id)}</code> via BLE GATT. Firmware: <b>${esc(d.fw || '2.0.0-EC11')}</b>.`
+    : `Device is not connected. Turn on your ESP32-C3 controller within Bluetooth range.`;
+
+  const ps = S.pair;
+  $('#pairMsg').className = 'hint';
+  $('#pairMsg').textContent = ps.status + (ps.active ? ` (${ps.left}s left)` : '');
+
+  $('#log').innerHTML = S.history.slice().reverse().map(h => `
+    <tr>
+      <td>${esc(h.time)}</td>
+      <td>${esc(h.src)}</td>
+      <td>${esc(h.name)}</td>
+      <td class="${h.state === 'done' ? 'okc' : 'err'}">
+        ${esc(h.state === 'done' ? 'Completed' : h.state === 'part' ? 'Partial' : 'Failed')}: ${esc(h.msg)}
+        ${(h.details || []).map(x => `<div class="hint">${typeof x === 'string' ? esc(x) : (x.ok ? '✓ ' : '✗ ') + esc(x.item) + ' - ' + esc(x.msg)}</div>`).join('')}
+      </td>
+    </tr>`).join('') || '<tr><td colspan="4" class="hint">No recent actions recorded.</td></tr>';
+}
+
+async function poll() {
+  try {
+    S = await api('state');
+    render();
+  } catch (x) {
+    pill('#pDev', 'bad', 'Controller unreachable');
+    pill('#pBat', 'off', '🔋 Battery --');
+  }
+  setTimeout(poll, 1000);
+}
+poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Logs & local runtime state
+*.log
+*.local
+config.json
+
+# Arduino / ESP32 build artifacts
+build/
+*.bin
+*.elf
+*.map
+
+# Windows & Shortcuts
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+

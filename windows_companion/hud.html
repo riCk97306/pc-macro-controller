@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tok" content="__TOKEN__">
+<title>Apple Control Center - Dial HUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --apple-blue: #007aff;
+  --apple-orange: #ff9500;
+  --apple-purple: #af52de;
+  --apple-green: #34c759;
+  --apple-cyan: #32ade6;
+  --apple-indigo: #5856d6;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  background: transparent !important;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* User's Glass Card Architecture (Light Frosted Apple Style Floating HUD) */
+.glass-container {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px) saturate(220%);
+  -webkit-backdrop-filter: blur(30px) saturate(220%);
+  border-radius: 32px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 24px 60px -10px rgba(15, 23, 42, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 20px 4px rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  padding: 16px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.drag-handle-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 0 10px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.drag-handle-pill:active {
+  cursor: grabbing;
+}
+.drag-handle-bar {
+  width: 44px;
+  height: 4.5px;
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drag-handle-pill:hover .drag-handle-bar {
+  background: var(--apple-blue);
+  width: 62px;
+  height: 5.5px;
+}
+
+/* Top Specular Shine */
+.glass-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 255, 255, 0.95) 50%, transparent 95%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Left Specular Shine */
+.glass-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 1.5px; height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), transparent 75%, rgba(255, 255, 255, 0.3));
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* State 0: Docked Scroll Indicator */
+.mode-scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.scroll-icon {
+  font-size: 20px;
+  animation: bounce 1.8s infinite ease-in-out;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* State 1: Full Radial Dial */
+.dial-stage {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 16px;
+}
+
+/* Dial Wheel Disc */
+.dial-ring {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 122, 255, 0.25);
+  pointer-events: none;
+}
+
+/* 6 Slice Nodes */
+.slice-node {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+.slice-node.active {
+  background: var(--apple-blue);
+  color: #ffffff;
+  transform: scale(1.22);
+  box-shadow: 0 10px 28px rgba(0, 122, 255, 0.45), 0 0 0 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Center Dial Core */
+.dial-core {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(0, 122, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), inset 0 1px 2px #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 10;
+  transition: transform 0.2s ease;
+}
+.dial-core-icon { 
+  font-size: 30px; 
+  width: 44px; 
+  height: 44px; 
+  margin-bottom: 2px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+.dial-core-icon img {
+  max-width: 36px;
+  max-height: 36px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.dial-core-label { font-size: 11px; font-weight: 700; color: #0f172a; }
+.slice-node img { pointer-events: none; user-select: none; max-width: 70%; max-height: 70%; object-fit: contain; }
+
+/* Pointer Indicator Notch */
+.dial-pointer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pointer-notch {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 14px;
+  background: var(--apple-blue);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(0, 122, 255, 0.8);
+}
+
+/* State 2: Active Tool Adjuster Capsule */
+.adjust-module {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.capsule-slider {
+  position: relative;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  overflow: hidden;
+}
+.capsule-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: width 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.capsule-icon { position: relative; z-index: 2; font-size: 18px; color: #475569; }
+
+/* Action Toast Pill */
+.action-hud {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+</style>
+</head>
+<body>
+
+<div class="glass-container" id="hudBox">
+  <!-- Draggable handle bar to place dial anywhere on desktop -->
+  <div class="drag-handle-pill" id="dialDragHandle" title="Click and drag to place the dial HUD anywhere on your display">
+    <div class="drag-handle-bar"></div>
+  </div>
+  <!-- Mode 0: Natural Scroll Mode (Window hidden during scroll) -->
+  <div id="viewScroll" style="display:none;flex-direction:column;align-items:center;gap:10px;width:100%">
+    <div class="mode-scroll">
+      <span class="scroll-icon">🖱️</span>
+      <span style="font-weight:700;font-size:13.5px;color:#0f172a">Natural Scroll Mode</span>
+    </div>
+    <div style="font-size:12px;color:#64748b">Turn knob to scroll • Click to open Full Dial</div>
+  </div>
+
+  <!-- Mode 1: Full Dial Selector -->
+  <div id="viewSelect" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <div style="font-weight:800;font-size:16px;letter-spacing:-0.2px;color:#0f172a">Control Center Dial</div>
+    <div style="font-size:12px;color:#64748b;margin-bottom:6px">Turn knob to select • Click to adjust</div>
+
+    <div class="dial-stage" id="dialStage">
+      <div class="dial-ring"></div>
+      <div class="dial-pointer" id="dialPointer">
+        <div class="pointer-notch"></div>
+      </div>
+
+      <!-- Dynamic Nodes Container (Calculated for 4 to 12 items) -->
+      <div id="nodesContainer" style="position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none"></div>
+
+      <div class="dial-core">
+        <div class="dial-core-icon" id="coreIcon">🔊</div>
+        <div class="dial-core-label" id="coreTitle"></div>
+        <div id="coreTypeBadge" style="font-size:9.5px;font-weight:700;color:var(--apple-blue);text-transform:uppercase;letter-spacing:0.4px;margin-top:2px">TOOL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode 2: Tool Increase / Decrease -->
+  <div id="viewAdjust" style="display:none;width:100%;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:22px" id="adjIcon">🔊</span>
+        <span style="font-weight:800;font-size:16px;color:#0f172a" id="adjTitle"></span>
+      </div>
+      <span style="font-weight:700;font-size:14px;color:var(--apple-blue)" id="adjVal">50%</span>
+    </div>
+
+    <!-- Capsule Slider -->
+    <div class="capsule-slider" id="adjCapsule">
+      <div class="capsule-fill" id="adjFill" style="width:50%"></div>
+      <span class="capsule-icon" id="adjIconLeft">🔉</span>
+      <span class="capsule-icon" id="adjIconRight">🔊</span>
+    </div>
+
+    <div class="action-hud" id="adjMsg">
+      <span>Turn: Adjust / Cycle</span>
+      <span>•</span>
+      <span>Click: Action / Done</span>
+    </div>
+  </div>
+</div>
+
+<script>
+let modes = [
+  { id: 'volume', type: 'tool', title: 'Volume Mixer', icon: '🔊', color: '#007aff', left: '🔈', right: '🔊' },
+  { id: 'brightness', type: 'tool', title: 'Brightness', icon: '☀️', color: '#ff9500', left: '🔅', right: '☀️' },
+  { id: 'social', type: 'tool', title: 'Reels / Shorts', icon: '📱', color: '#af52de', left: '⏮️', right: '⏭️' },
+  { id: 'media', type: 'tool', title: 'Media Controls', icon: '🎵', color: '#ff2d55', left: '⏮️', right: '⏭️' },
+  { id: 'clipboard', type: 'tool', title: 'Clipboard Paste', icon: '📋', color: '#34c759', left: '📋', right: '📎' },
+  { id: 'undo', type: 'tool', title: 'Undo / Redo', icon: '↩️', color: '#32ade6', left: '↩️', right: '↪️' }
+];
+
+let curState = 0; // 0=scroll, 1=select, 2=adjust
+let curMode = 0;
+
+function isImageIcon(icon) {
+  if (!icon || typeof icon !== 'string') return false;
+  const s = icon.trim();
+  if (s === 'data' || s === 'data:' || s === 'data;' || s === 'data,') return false;
+  return s.startsWith('data:') || s.startsWith('http://') || s.startsWith('https://') || s.startsWith('/') || /^[a-zA-Z]:[\\/]/.test(s) || /\.(png|jpe?g|svg|ico|webp|gif|bmp)(\?.*)?$/i.test(s);
+}
+
+function normalizeIconUrl(icon) {
+  if (!icon || typeof icon !== 'string') return '';
+  const s = icon.trim();
+  if (/^[a-zA-Z]:[\\/]/.test(s)) {
+    return `/api/icon?path=${encodeURIComponent(s)}`;
+  }
+  return s;
+}
+
+function setIconToElement(el, icon, fallback = '⚙️', imgStyle = '') {
+  if (!el) return;
+  let val = icon || fallback;
+  if (val === 'data' || val === 'data:' || val === 'data;' || val === 'data,') {
+    val = fallback;
+  }
+  if (isImageIcon(val)) {
+    const src = normalizeIconUrl(val);
+    el.innerHTML = `<img src="${src.replace(/"/g, '&quot;')}" alt="" style="width:68%;height:68%;object-fit:contain;pointer-events:none;border-radius:6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.22));${imgStyle}" />`;
+  } else {
+    el.textContent = val;
+  }
+}
+
+function renderNodes(modesList, activeIdx) {
+  const container = document.getElementById('nodesContainer');
+  if (!container || !modesList || !modesList.length) return;
+  const N = modesList.length;
+  const Xc = 145, Yc = 145, R = 108;
+  const nodeW = N <= 6 ? 50 : (N <= 8 ? 44 : 38);
+  const iconSize = N <= 6 ? 21 : (N <= 8 ? 18 : 15);
+
+  container.innerHTML = '';
+  modesList.forEach((m, i) => {
+    const angleDeg = i * (360 / N);
+    const rad = (angleDeg - 90) * (Math.PI / 180);
+    const x = Xc + R * Math.cos(rad);
+    const y = Yc + R * Math.sin(rad);
+    const left = Math.round(x - nodeW / 2);
+    const top = Math.round(y - nodeW / 2);
+
+    const el = document.createElement('div');
+    const isActive = (i === activeIdx);
+    el.className = 'slice-node' + (isActive ? ' active' : '');
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    el.style.width = nodeW + 'px';
+    el.style.height = nodeW + 'px';
+    el.style.fontSize = iconSize + 'px';
+    if (isActive && m.color) {
+      el.style.background = m.color;
+      el.style.boxShadow = `0 10px 28px ${m.color}66, 0 0 0 3px rgba(255, 255, 255, 0.95)`;
+    }
+    el.title = m.title || m.id;
+    el.style.cursor = 'pointer';
+    el.onclick = e => {
+      e.stopPropagation();
+      const tok = document.querySelector('meta[name="tok"]')?.content || '';
+      if (curMode === i && curState !== 0) {
+        fetch('/api/dial', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Token': tok },
+          body: JSON.stringify({ act: 'knob', ev: 'click' })
+        }).catch(() => {});
+      } else {
+        fetch('/api/dial', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Token': tok },
+          body: JSON.stringify({ act: 'mode', idx: i })
+        }).catch(() => {});
+      }
+    };
+    setIconToElement(el, m.icon, '⚙️');
+    container.appendChild(el);
+  });
+}
+
+function updateUI(d) {
+  curState = d.state ?? 0;
+  curMode = d.mode ?? 0;
+  if (d.modes && Array.isArray(d.modes) && d.modes.length >= 4) {
+    modes = d.modes;
+  }
+
+  const hudBox = document.getElementById('hudBox');
+  const vScroll = document.getElementById('viewScroll');
+  const vSelect = document.getElementById('viewSelect');
+  const vAdjust = document.getElementById('viewAdjust');
+
+  // When state is 0 (Scroll mode), fade HUD out and hide OS window
+  if (curState === 0) {
+    hudBox.style.opacity = '0';
+    hudBox.style.transform = 'scale(0.85)';
+    hudBox.style.pointerEvents = 'none';
+    if (window.pywebview && window.pywebview.api && window.pywebview.api.hide_window) {
+      setTimeout(() => {
+        if (curState === 0) {
+          try { window.pywebview.api.hide_window(); } catch(e) {}
+        }
+      }, 200);
+    }
+  } else {
+    hudBox.style.opacity = '1';
+    hudBox.style.transform = 'scale(1)';
+    hudBox.style.pointerEvents = 'auto';
+    if (window.pywebview && window.pywebview.api && window.pywebview.api.show_window) {
+      try { window.pywebview.api.show_window(); } catch(e) {}
+    }
+  }
+
+  vScroll.style.display = 'none';
+  vSelect.style.display = (curState === 1) ? 'flex' : 'none';
+  vAdjust.style.display = (curState === 2) ? 'flex' : 'none';
+
+  const N = modes.length || 6;
+  curMode = Math.min(Math.max(0, curMode), N - 1);
+  const m = modes[curMode] || { title: d.title || 'Tool', icon: d.icon || '⚙️', type: d.type || 'tool' };
+  const currentTitle = d.title || m.title || 'Tool';
+  const currentIcon = d.icon || m.icon || (m.type === 'app' ? '🚀' : '⚙️');
+  const fallbackIcon = (m.type === 'app' ? '🚀' : (m.id === 'volume' ? '🔊' : '⚙️'));
+
+  // Always keep both coreTitle and adjTitle in sync with the selected option
+  const coreTitleEl = document.getElementById('coreTitle');
+  if (coreTitleEl) coreTitleEl.textContent = currentTitle;
+  const coreIconEl = document.getElementById('coreIcon');
+  if (coreIconEl) setIconToElement(coreIconEl, currentIcon, fallbackIcon, 'width:36px;height:36px;border-radius:8px;');
+  const adjTitleEl = document.getElementById('adjTitle');
+  if (adjTitleEl) adjTitleEl.textContent = currentTitle;
+  const adjIconEl = document.getElementById('adjIcon');
+  if (adjIconEl) setIconToElement(adjIconEl, currentIcon, fallbackIcon, 'width:24px;height:24px;border-radius:4px;');
+
+  // State 1: Select Tool (Full Dial)
+  if (curState === 1) {
+    const angleDeg = curMode * (360 / N);
+    document.getElementById('dialPointer').style.transform = `rotate(${angleDeg}deg)`;
+    renderNodes(modes, curMode);
+
+    const typeLabel = (m.type || d.type || 'tool').toUpperCase();
+    const typeBadge = document.getElementById('coreTypeBadge');
+    typeBadge.textContent = typeLabel;
+    if (m.color || d.color) typeBadge.style.color = m.color || d.color;
+  }
+
+  // State 2: Adjust
+  if (curState === 2) {
+    const mid = m.id || d.mode_id || '';
+    let iconLeft = m.left || (mid === 'zoom' ? '🔍−' : (mid === 'tabs' ? '◀' : '◀'));
+    let iconRight = m.right || (mid === 'zoom' ? '🔍+' : (mid === 'tabs' ? '▶' : '▶'));
+    document.getElementById('adjIconLeft').textContent = iconLeft;
+    document.getElementById('adjIconRight').textContent = iconRight;
+
+    let pct = 50;
+    let txt = d.txt || d.val_str || '50%';
+    if (mid === 'volume') pct = d.volume ?? 50;
+    else if (mid === 'brightness') pct = d.brightness ?? 70;
+    else if (mid === 'zoom') pct = Math.min(100, Math.max(10, Math.round((d.val ?? d.zoom ?? 100) / 3)));
+    else if (mid === 'tabs') pct = 50;
+
+    document.getElementById('adjFill').style.width = pct + '%';
+    document.getElementById('adjVal').textContent = txt;
+
+    const adjMsgEl = document.getElementById('adjMsg');
+    if (adjMsgEl) {
+      if (mid === 'tabs') {
+        adjMsgEl.innerHTML = `<span>Turn: Switch Tabs</span><span>•</span><span>Click: Close Tab</span>`;
+      } else {
+        adjMsgEl.innerHTML = `<span>Turn: Adjust / Cycle</span><span>•</span><span>Click: Action / Done</span>`;
+      }
+    }
+  }
+}
+
+// Pointer dragging implementation for repositioning HUD anywhere on display
+let isDragging = false;
+let startPointerX = 0, startPointerY = 0;
+let startWinX = 0, startWinY = 0;
+let lastPingTime = 0;
+
+function setupDragging() {
+  const handle = document.getElementById('dialDragHandle');
+  if (!handle) return;
+
+  handle.addEventListener('pointerdown', async e => {
+    if (e.button !== 0) return;
+    isDragging = true;
+    startPointerX = e.screenX;
+    startPointerY = e.screenY;
+
+    if (window.pywebview && window.pywebview.api && window.pywebview.api.get_position) {
+      try {
+        const pos = await window.pywebview.api.get_position();
+        startWinX = pos[0];
+        startWinY = pos[1];
+      } catch(err) {}
+    }
+
+    try { handle.setPointerCapture(e.pointerId); } catch(err) {}
+
+    const tok = document.querySelector('meta[name="tok"]')?.content || '';
+    // Send keepalive to prevent auto-hiding while dragging
+    fetch('/api/dial_keepalive', { method: 'POST', headers: { 'X-Token': tok } }).catch(() => {});
+    e.preventDefault();
+  });
+
+  handle.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.screenX - startPointerX;
+    const dy = e.screenY - startPointerY;
+    const newX = Math.round(startWinX + dx);
+    const newY = Math.round(startWinY + dy);
+
+    if (window.pywebview && window.pywebview.api && window.pywebview.api.move_window) {
+      window.pywebview.api.move_window(newX, newY);
+    }
+
+    const now = Date.now();
+    if (now - lastPingTime > 1500) {
+      lastPingTime = now;
+      const tok = document.querySelector('meta[name="tok"]')?.content || '';
+      fetch('/api/dial_keepalive', { method: 'POST', headers: { 'X-Token': tok } }).catch(() => {});
+    }
+  });
+
+  const onPointerUp = e => {
+    if (!isDragging) return;
+    isDragging = false;
+    try { handle.releasePointerCapture(e.pointerId); } catch(err) {}
+
+    const dx = e.screenX - startPointerX;
+    const dy = e.screenY - startPointerY;
+    const finalX = Math.round(startWinX + dx);
+    const finalY = Math.round(startWinY + dy);
+
+    if (window.pywebview && window.pywebview.api && window.pywebview.api.save_position) {
+      window.pywebview.api.save_position(finalX, finalY);
+    } else {
+      const tok = document.querySelector('meta[name="tok"]')?.content || '';
+      fetch('/api/dial_position', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Token': tok },
+        body: JSON.stringify({ preset: 'custom', x: finalX, y: finalY })
+      }).catch(() => {});
+    }
+  };
+
+  handle.addEventListener('pointerup', onPointerUp);
+  handle.addEventListener('pointercancel', onPointerUp);
+}
+
+// Connect to Server-Sent Events with auto-reconnect
+let evtSource = null;
+function connectSSE() {
+  if (evtSource) {
+    try { evtSource.close(); } catch(e) {}
+  }
+  evtSource = new EventSource('/api/dial_events');
+  evtSource.onmessage = e => {
+    try {
+      const data = JSON.parse(e.data);
+      updateUI(data);
+    } catch (err) {}
+  };
+  evtSource.onerror = () => {
+    setTimeout(connectSSE, 2000);
+  };
+}
+connectSSE();
+
+window.addEventListener('pywebviewready', () => {
+  if (curState === 0 && window.pywebview && window.pywebview.api && window.pywebview.api.hide_window) {
+    try { window.pywebview.api.hide_window(); } catch(e) {}
+  }
+  setupDragging();
+});
+
+setupDragging();
+
+const dialCenterEl = document.getElementById('dialCenter');
+if (dialCenterEl) {
+  dialCenterEl.style.cursor = 'pointer';
+  dialCenterEl.onclick = e => {
+    e.stopPropagation();
+    const tok = document.querySelector('meta[name="tok"]')?.content || '';
+    fetch('/api/dial', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Token': tok },
+      body: JSON.stringify({ act: 'knob', ev: 'click' })
+    }).catch(() => {});
+  };
+}
+const viewAdjustEl = document.getElementById('viewAdjust');
+if (viewAdjustEl) {
+  viewAdjustEl.style.cursor = 'pointer';
+  viewAdjustEl.onclick = e => {
+    if (e.target.closest('#dialDragHandle')) return;
+    const tok = document.querySelector('meta[name="tok"]')?.content || '';
+    fetch('/api/dial', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Token': tok },
+      body: JSON.stringify({ act: 'knob', ev: 'click' })
+    }).catch(() => {});
+  };
+}
+</script>
+</body>
+</html>
